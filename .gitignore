@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Model artifacts
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
+_unsloth_temporary_saved_buffers/
+_unsloth_sentencepiece_temp/
+
+# llama.cpp build artifacts
+llama.cpp/
+
+# Logs
+*.log
+wandb/
+runs/
+outputs/
+
+# Environment
+.env

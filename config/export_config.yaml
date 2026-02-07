@@ -1,0 +1,54 @@
+# Model Export and Deployment Configuration
+# ==========================================
+
+# Input model settings
+model:
+  # Path to the fine-tuned model (local directory or HuggingFace model ID)
+  model_path: "outputs/my-finetuned-model"
+  # Maximum sequence length used during training
+  max_seq_length: 2048
+  # Load in 4-bit quantization (set to true if model was trained with QLoRA)
+  load_in_4bit: true
+
+# LoRA merge settings
+merge:
+  # Save method: "merged_16bit", "merged_4bit_forced", or "lora"
+  save_method: "merged_16bit"
+  # Maximum GPU memory usage fraction during dequantization (0.0 to 1.0)
+  maximum_memory_usage: 0.75
+  # Maximum shard size for safetensors output
+  max_shard_size: "5GB"
+  # Use safe serialization format (safetensors)
+  safe_serialization: true
+
+# SafeTensors export settings
+safetensors:
+  # Output directory for merged SafeTensors model
+  output_dir: "exports/safetensors"
+
+# GGUF conversion settings
+gguf:
+  # Output directory for GGUF files
+  output_dir: "exports/gguf"
+  # Quantization method(s) - can be a single string or list
+  # Options: "f16", "bf16", "q8_0", "q4_k_m", "q5_k_m", "q4_0", "q5_0",
+  #          "q5_1", "q3_k_m", "q3_k_l", "q3_k_s", "q6_k", "q2_k"
+  # Aliases: "not_quantized" (f16), "fast_quantized" (q8_0), "quantized" (q4_k_m)
+  quantization_method: "q8_0"
+  # Initial conversion dtype before quantization (null for auto-detect)
+  first_conversion: null
+
+# HuggingFace Hub upload settings
+hub:
+  # Repository ID on HuggingFace Hub (e.g., "username/model-name")
+  repo_id: null
+  # HuggingFace authentication token (or set HF_TOKEN env variable)
+  token: null
+  # Whether to create a private repository
+  private: false
+  # Commit message for the upload
+  commit_message: "Trained with Unsloth"
+  # Upload format: "safetensors", "gguf", or "both"
+  upload_format: "safetensors"
+  # GGUF quantization method for Hub upload (if upload_format includes gguf)
+  gguf_quantization: "q8_0"
